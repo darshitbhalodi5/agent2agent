@@ -202,6 +202,21 @@ export default function Home() {
                 </button>
               </div>
               <div className="space-y-2">
+                <h4 className="font-medium text-gray-700">Weather</h4>
+                <button
+                  onClick={() => setInputMessage('What is the weather in New York?')}
+                  className="text-sm text-blue-600 hover:text-blue-800"
+                >
+                  &ldquo;Weather in New York&rdquo;
+                </button>
+                <button
+                  onClick={() => setInputMessage('Temperature in London')}
+                  className="text-sm text-blue-600 hover:text-blue-800 block"
+                >
+                  &ldquo;Temperature in London&rdquo;
+                </button>
+              </div>
+              <div className="space-y-2">
                 <h4 className="font-medium text-gray-700">Info</h4>
                 <button
                   onClick={() => setInputMessage('What can you do?')}

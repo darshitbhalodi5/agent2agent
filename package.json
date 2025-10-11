@@ -7,7 +7,9 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx src/lib/test-a2a.ts"
+    "test": "tsx src/lib/test-a2a.ts",
+    "test:weather": "tsx src/lib/test-weather-agent.ts",
+    "test:activity": "tsx src/lib/test-activity-agent.ts"
   },
   "dependencies": {
     "@types/uuid": "^10.0.0",

@@ -12,7 +12,12 @@ const agentCard: AgentCard = {
   capabilities: {
     messaging: true,
     fileHandling: true,
-    realTime: true
+    realTime: true,
+    dataProcessing: true,
+    weatherData: true,
+    locationServices: true,
+    recommendationEngine: true,
+    activityPlanning: true
   },
   defaultInputModes: ['text/plain', 'application/json'],
   defaultOutputModes: ['text/plain', 'application/json'],
@@ -37,6 +42,13 @@ const agentCard: AgentCard = {
       description: 'Performs basic mathematical operations',
       tags: ['utility', 'math'],
       examples: ['Calculate 2 + 2', 'What is 10 * 5?']
+    },
+    {
+      id: 'weather',
+      name: 'Weather Information',
+      description: 'Get current weather conditions for any city',
+      tags: ['weather', 'data', 'location'],
+      examples: ['What is the weather in New York?', 'Weather in London', 'Temperature in Paris']
     }
   ],
   metadata: {
