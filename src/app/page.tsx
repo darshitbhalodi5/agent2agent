@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { A2AClient } from '@/lib/a2a-client';
 import { VercelA2AClient } from '@/lib/vercel-a2a-client';
 import { VercelMultiAgentClient } from '@/lib/vercel-multi-agent-client';
@@ -160,7 +162,15 @@ export default function Home() {
                       : 'bg-gray-200 text-gray-800'
                       }`}
                   >
-                    <p>{message.parts.find(p => p.kind === 'text')?.text}</p>
+                    {message.role === 'assistant' ? (
+                      <div className="prose prose-sm max-w-none prose-p:my-1 prose-ul:my-1 prose-li:my-0">
+                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                          {message.parts.find(p => p.kind === 'text')?.text || ''}
+                        </ReactMarkdown>
+                      </div>
+                    ) : (
+                      <p>{message.parts.find(p => p.kind === 'text')?.text}</p>
+                    )}
                     <p className="text-xs opacity-70 mt-1">
                       {new Date(message.timestamp || 0).toLocaleTimeString()}
                     </p>
