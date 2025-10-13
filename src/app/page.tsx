@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { A2AClient } from '@/lib/a2a-client';
+import { VercelA2AClient } from '@/lib/vercel-a2a-client';
+import { VercelMultiAgentClient } from '@/lib/vercel-multi-agent-client';
 import { A2AMessage, AgentCard } from '@/types/a2a';
 
 export default function Home() {
@@ -9,18 +11,32 @@ export default function Home() {
   const [inputMessage, setInputMessage] = useState('');
   const [agentCard, setAgentCard] = useState<AgentCard | null>(null);
   const [isConnected, setIsConnected] = useState(false);
-  const [client, setClient] = useState<A2AClient | null>(null);
+  const [client, setClient] = useState<A2AClient | VercelA2AClient | VercelMultiAgentClient | null>(null);
 
   useEffect(() => {
-    // Initialize connection to local agent
+    // Initialize connection to multi-agent system
     const initClient = async () => {
       try {
-        const a2aClient = new A2AClient('http://localhost:3000');
-        await a2aClient.discoverAgent();
-        setAgentCard(a2aClient.getAgentCard() || null);
+        // Check if we're in production (Vercel) or local development
+        const isProduction = process.env.NODE_ENV === 'production' || window.location.hostname.includes('vercel.app');
+
+        let a2aClient: A2AClient | VercelA2AClient | VercelMultiAgentClient;
+
+        if (isProduction) {
+          // Use multi-agent client for production (Vercel)
+          a2aClient = new VercelMultiAgentClient();
+          await a2aClient.initialize();
+          setAgentCard(a2aClient.getMainAgent() || null);
+        } else {
+          // Use regular client for local development
+          a2aClient = new A2AClient('http://localhost:3000');
+          await a2aClient.discoverAgent();
+          setAgentCard(a2aClient.getAgentCard() || null);
+        }
+
         setClient(a2aClient);
         setIsConnected(true);
-        
+
         // Add welcome message
         setMessages([{
           messageId: 'welcome',
@@ -53,7 +69,17 @@ export default function Home() {
     setInputMessage('');
 
     try {
-      const response = await client.sendTextMessage(inputMessage);
+      let response;
+
+      // Check if it's the multi-agent client
+      if (client instanceof VercelMultiAgentClient) {
+        // Multi-agent client
+        response = await client.sendMessage(inputMessage);
+      } else {
+        // Regular client
+        response = await client.sendTextMessage(inputMessage);
+      }
+
       setMessages(prev => [...prev, response.message]);
     } catch (error) {
       const errorMessage: A2AMessage = {
@@ -81,7 +107,7 @@ export default function Home() {
           <h1 className="text-3xl font-bold text-gray-800 mb-8 text-center">
             A2A Protocol Demo
           </h1>
-          
+
           {/* Agent Card Display */}
           {agentCard && (
             <div className="bg-white rounded-lg shadow-md p-6 mb-6">
@@ -94,14 +120,14 @@ export default function Home() {
                 </div>
                 <div>
                   <p><strong>Description:</strong> {agentCard.description}</p>
-                  <p><strong>Status:</strong> 
+                  <p><strong>Status:</strong>
                     <span className={`ml-2 px-2 py-1 rounded text-sm ${isConnected ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
                       {isConnected ? 'Connected' : 'Disconnected'}
                     </span>
                   </p>
                 </div>
               </div>
-              
+
               <div className="mt-4">
                 <h3 className="font-semibold mb-2">Available Skills:</h3>
                 <div className="flex flex-wrap gap-2">
@@ -120,7 +146,7 @@ export default function Home() {
             <div className="p-4 border-b">
               <h2 className="text-lg font-semibold">Chat with Agent</h2>
             </div>
-            
+
             {/* Messages */}
             <div className="h-96 overflow-y-auto p-4 space-y-4">
               {messages.map((message) => (
@@ -129,11 +155,10 @@ export default function Home() {
                   className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
-                      message.role === 'user'
-                        ? 'bg-blue-500 text-white'
-                        : 'bg-gray-200 text-gray-800'
-                    }`}
+                    className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${message.role === 'user'
+                      ? 'bg-blue-500 text-white'
+                      : 'bg-gray-200 text-gray-800'
+                      }`}
                   >
                     <p>{message.parts.find(p => p.kind === 'text')?.text}</p>
                     <p className="text-xs opacity-70 mt-1">
@@ -356,17 +381,6 @@ export default function Home() {
                   </button>
                 </div>
               </div>
-            </div>
-
-            {/* Quick Start Instructions */}
-            <div className="mt-6 p-4 bg-blue-50 rounded-lg">
-              <h4 className="font-medium text-blue-800 mb-2">🚀 Quick Start Instructions:</h4>
-              <ol className="text-sm text-blue-700 space-y-1 list-decimal list-inside">
-                <li>Make sure all agents are running: <code className="bg-blue-100 px-1 rounded">npm run start:all</code></li>
-                <li>Click any example command above to test the system</li>
-                <li>Try typing your own questions in the chat input</li>
-                <li>Check the agent information panel to see available capabilities</li>
-              </ol>
             </div>
           </div>
         </div>
