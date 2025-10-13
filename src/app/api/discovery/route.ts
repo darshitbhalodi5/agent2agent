@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { AgentDiscovery } from '@/types/a2a';
 import { MultiAgentDiscovery } from '@/lib/multi-agent-discovery';
+import { VercelMultiAgentDiscovery } from '@/lib/vercel-multi-agent-discovery';
 
 // Mock agent registry - in a real implementation, this would be a database
 const registeredAgents = [
@@ -212,9 +213,10 @@ export async function GET(request: NextRequest) {
   const tag = searchParams.get('tag');
 
   try {
-    // Use multi-agent discovery to find agents across all ports
-    const multiAgentDiscovery = new MultiAgentDiscovery();
-    const response = await multiAgentDiscovery.getDiscoveryResponse(page, limit, skill || undefined, tag || undefined);
+    // Use Vercel-compatible discovery for production, fallback to local discovery
+    const isVercel = process.env.VERCEL_URL;
+    const discovery = isVercel ? new VercelMultiAgentDiscovery() : new MultiAgentDiscovery();
+    const response = await discovery.getDiscoveryResponse(page, limit, skill || undefined, tag || undefined);
 
     return NextResponse.json(response, {
       headers: {
