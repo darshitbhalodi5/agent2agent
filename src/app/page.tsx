@@ -170,67 +170,203 @@ export default function Home() {
           {/* Example Commands */}
           <div className="mt-6 bg-white rounded-lg shadow-md p-6">
             <h3 className="text-lg font-semibold mb-4">Try these example commands:</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="space-y-2">
-                <h4 className="font-medium text-gray-700">Echo</h4>
-                <button
-                  onClick={() => setInputMessage('Hello, world!')}
-                  className="text-sm text-blue-600 hover:text-blue-800"
-                >
-                  &ldquo;Hello, world!&rdquo;
-                </button>
-                <button
-                  onClick={() => setInputMessage('Echo this message')}
-                  className="text-sm text-blue-600 hover:text-blue-800 block"
-                >
-                  &ldquo;Echo this message&rdquo;
-                </button>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Basic Commands */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-gray-700 border-b pb-2">🔧 Basic Commands</h4>
+                <div className="space-y-2">
+                  <button
+                    onClick={() => setInputMessage('Hello, world!')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Hello, world!&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('Echo this message')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Echo this message&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('What can you do?')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;What can you do?&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('Show capabilities')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Show capabilities&rdquo;
+                  </button>
+                </div>
               </div>
-              <div className="space-y-2">
-                <h4 className="font-medium text-gray-700">Math</h4>
-                <button
-                  onClick={() => setInputMessage('Calculate 2 + 2')}
-                  className="text-sm text-blue-600 hover:text-blue-800"
-                >
-                  &ldquo;Calculate 2 + 2&rdquo;
-                </button>
-                <button
-                  onClick={() => setInputMessage('What is 10 * 5?')}
-                  className="text-sm text-blue-600 hover:text-blue-800 block"
-                >
-                  &ldquo;What is 10 * 5?&rdquo;
-                </button>
+
+              {/* Math Commands */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-gray-700 border-b pb-2">🧮 Math Operations</h4>
+                <div className="space-y-2">
+                  <button
+                    onClick={() => setInputMessage('Calculate 2 + 2')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Calculate 2 + 2&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('What is 10 * 5?')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;What is 10 * 5?&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('Calculate 100 / 4')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Calculate 100 / 4&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('What is 15 - 7?')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;What is 15 - 7?&rdquo;
+                  </button>
+                </div>
               </div>
-              <div className="space-y-2">
-                <h4 className="font-medium text-gray-700">Weather</h4>
-                <button
-                  onClick={() => setInputMessage('What is the weather in New York?')}
-                  className="text-sm text-blue-600 hover:text-blue-800"
-                >
-                  &ldquo;Weather in New York&rdquo;
-                </button>
-                <button
-                  onClick={() => setInputMessage('Temperature in London')}
-                  className="text-sm text-blue-600 hover:text-blue-800 block"
-                >
-                  &ldquo;Temperature in London&rdquo;
-                </button>
+
+              {/* Weather Commands */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-gray-700 border-b pb-2">🌤️ Weather Information</h4>
+                <div className="space-y-2">
+                  <button
+                    onClick={() => setInputMessage('What is the weather in New York?')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Weather in New York&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('Temperature in London')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Temperature in London&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('Forecast for Tokyo')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Forecast for Tokyo&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('Weather alerts for Miami')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Weather alerts for Miami&rdquo;
+                  </button>
+                </div>
               </div>
-              <div className="space-y-2">
-                <h4 className="font-medium text-gray-700">Info</h4>
-                <button
-                  onClick={() => setInputMessage('What can you do?')}
-                  className="text-sm text-blue-600 hover:text-blue-800"
-                >
-                  &ldquo;What can you do?&rdquo;
-                </button>
-                <button
-                  onClick={() => setInputMessage('Show capabilities')}
-                  className="text-sm text-blue-600 hover:text-blue-800 block"
-                >
-                  &ldquo;Show capabilities&rdquo;
-                </button>
+
+              {/* Activity Commands */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-gray-700 border-b pb-2">🎯 Activity Recommendations</h4>
+                <div className="space-y-2">
+                  <button
+                    onClick={() => setInputMessage('What should I do today in Paris?')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Activities in Paris&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('Suggest activities for London')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Activities for London&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('What to do when it\'s raining?')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Rainy day activities&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('Plan my day in Tokyo')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Plan my day in Tokyo&rdquo;
+                  </button>
+                </div>
               </div>
+
+              {/* Weather-Specific Activities */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-gray-700 border-b pb-2">🌦️ Weather-Specific Activities</h4>
+                <div className="space-y-2">
+                  <button
+                    onClick={() => setInputMessage('Activities for sunny weather')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Sunny weather activities&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('What to do in cold weather?')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Cold weather activities&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('Indoor activities for bad weather')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Indoor activities&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('Is it safe to go outside?')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Weather safety tips&rdquo;
+                  </button>
+                </div>
+              </div>
+
+              {/* Multi-Agent Commands */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-gray-700 border-b pb-2">🤝 Multi-Agent Features</h4>
+                <div className="space-y-2">
+                  <button
+                    onClick={() => setInputMessage('Get weather and activities for New York')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Weather + Activities for NYC&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('What should I do this weekend in London?')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Weekend planning for London&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('Plan activities for tomorrow in Paris')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Tomorrow&apos;s plan for Paris&rdquo;
+                  </button>
+                  <button
+                    onClick={() => setInputMessage('Weather safety tips for today')}
+                    className="text-sm text-blue-600 hover:text-blue-800 block w-full text-left"
+                  >
+                    &ldquo;Today&apos;s safety tips&rdquo;
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Start Instructions */}
+            <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+              <h4 className="font-medium text-blue-800 mb-2">🚀 Quick Start Instructions:</h4>
+              <ol className="text-sm text-blue-700 space-y-1 list-decimal list-inside">
+                <li>Make sure all agents are running: <code className="bg-blue-100 px-1 rounded">npm run start:all</code></li>
+                <li>Click any example command above to test the system</li>
+                <li>Try typing your own questions in the chat input</li>
+                <li>Check the agent information panel to see available capabilities</li>
+              </ol>
             </div>
           </div>
         </div>

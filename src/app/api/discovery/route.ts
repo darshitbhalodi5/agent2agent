@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { AgentDiscovery } from '@/types/a2a';
+import { MultiAgentDiscovery } from '@/lib/multi-agent-discovery';
 
 // Mock agent registry - in a real implementation, this would be a database
 const registeredAgents = [
@@ -63,7 +64,7 @@ const registeredAgents = [
   {
     name: 'Weather Agent',
     description: 'A specialized agent that provides weather information for any city worldwide',
-    url: process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000',
+    url: process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3001',
     version: '1.0.0',
     protocolVersion: '0.3.0',
     capabilities: {
@@ -129,7 +130,7 @@ const registeredAgents = [
   {
     name: 'Activity Recommendation Agent',
     description: 'An intelligent agent that recommends activities based on current weather conditions and location',
-    url: process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000',
+    url: process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3002',
     version: '1.0.0',
     protocolVersion: '0.3.0',
     capabilities: {
@@ -210,41 +211,59 @@ export async function GET(request: NextRequest) {
   const skill = searchParams.get('skill');
   const tag = searchParams.get('tag');
 
-  let filteredAgents = [...registeredAgents];
+  try {
+    // Use multi-agent discovery to find agents across all ports
+    const multiAgentDiscovery = new MultiAgentDiscovery();
+    const response = await multiAgentDiscovery.getDiscoveryResponse(page, limit, skill || undefined, tag || undefined);
 
-  // Filter by skill
-  if (skill) {
-    filteredAgents = filteredAgents.filter(agent =>
-      agent.skills.some(s => s.id === skill || s.name.toLowerCase().includes(skill.toLowerCase()))
-    );
+    return NextResponse.json(response, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type',
+      },
+    });
+  } catch (error) {
+    // Fallback to static agents if discovery fails
+    console.error('Multi-agent discovery failed, using fallback:', error);
+    
+    let filteredAgents = [...registeredAgents];
+
+    // Filter by skill
+    if (skill) {
+      filteredAgents = filteredAgents.filter(agent =>
+        agent.skills.some(s => s.id === skill || s.name.toLowerCase().includes(skill.toLowerCase()))
+      );
+    }
+
+    // Filter by tag
+    if (tag) {
+      filteredAgents = filteredAgents.filter(agent =>
+        agent.skills.some(s => s.tags.includes(tag))
+      );
+    }
+
+    // Pagination
+    const startIndex = (page - 1) * limit;
+    const endIndex = startIndex + limit;
+    const paginatedAgents = filteredAgents.slice(startIndex, endIndex);
+
+    const response: AgentDiscovery = {
+      agents: paginatedAgents,
+      total: filteredAgents.length,
+      nextPage: endIndex < filteredAgents.length ? `?page=${page + 1}&limit=${limit}` : undefined
+    };
+
+    return NextResponse.json(response, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type',
+      },
+    });
   }
-
-  // Filter by tag
-  if (tag) {
-    filteredAgents = filteredAgents.filter(agent =>
-      agent.skills.some(s => s.tags.includes(tag))
-    );
-  }
-
-  // Pagination
-  const startIndex = (page - 1) * limit;
-  const endIndex = startIndex + limit;
-  const paginatedAgents = filteredAgents.slice(startIndex, endIndex);
-
-  const response: AgentDiscovery = {
-    agents: paginatedAgents,
-    total: filteredAgents.length,
-    nextPage: endIndex < filteredAgents.length ? `?page=${page + 1}&limit=${limit}` : undefined
-  };
-
-  return NextResponse.json(response, {
-    headers: {
-      'Content-Type': 'application/json',
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    },
-  });
 }
 
 export async function POST(request: NextRequest) {

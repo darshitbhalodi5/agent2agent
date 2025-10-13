@@ -4,7 +4,7 @@ import { AgentCard } from "@/types/a2a";
 const weatherAgentCard: AgentCard = {
   name: "Weather Agent",
   description: "A specialized agent that provides weather information for any city worldwide",
-  url: process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3001",
   version: "1.0.0",
   protocolVersion: "0.3.0",
   capabilities: {

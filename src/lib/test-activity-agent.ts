@@ -7,7 +7,7 @@ export async function testActivityAgent() {
   try {
     // Test activity agent discovery
     console.log('1. Testing activity agent discovery...');
-    const activityClient = new A2AClient('http://localhost:3000');
+    const activityClient = new A2AClient('http://localhost:3002');
     await activityClient.discoverAgent();
     console.log('✅ Activity agent discovered:', activityClient.getAgentCard()?.name);
     console.log('   Skills:', activityClient.getAgentCard()?.skills.map(s => s.name).join(', '));
@@ -43,7 +43,7 @@ export async function testActivityAgent() {
 
     // Test dedicated activity agent endpoint
     console.log('6. Testing dedicated activity agent endpoint...');
-    const dedicatedClient = new A2AClient('http://localhost:3000');
+    const dedicatedClient = new A2AClient('http://localhost:3002');
     await dedicatedClient.discoverAgent();
     console.log('✅ Dedicated activity agent discovered:', dedicatedClient.getAgentCard()?.name);
     console.log('');

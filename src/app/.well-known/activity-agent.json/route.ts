@@ -4,7 +4,7 @@ import { AgentCard } from "@/types/a2a";
 const activityAgentCard: AgentCard = {
   name: "Activity Recommendation Agent",
   description: "An intelligent agent that recommends activities based on current weather conditions and location",
-  url: process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3002",
   version: "1.0.0",
   protocolVersion: "0.3.0",
   capabilities: {
