@@ -1,0 +1,20 @@
+{
+  "functions": {
+    "src/app/api/weather-agent/route.ts": {
+      "maxDuration": 30
+    },
+    "src/app/api/activity-agent/route.ts": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/weather-agent",
+      "destination": "/api/weather-agent"
+    },
+    {
+      "source": "/activity-agent", 
+      "destination": "/api/activity-agent"
+    }
+  ]
+}

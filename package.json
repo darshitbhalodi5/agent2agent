@@ -7,10 +7,6 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx src/lib/test-a2a.ts",
-    "test:weather": "tsx src/lib/test-weather-agent.ts",
-    "test:activity": "tsx src/lib/test-activity-agent.ts",
-    "test:multi": "tsx src/lib/test-multi-agent.ts",
     "start:weather": "node weather-agent.js",
     "start:activity": "node activity-agent.js",
     "start:all": "concurrently \"npm run dev\" \"npm run start:weather\" \"npm run start:activity\""
